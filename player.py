@@ -18,3 +18,15 @@ class Player(CircleShape):
 
     def draw(self, screen):
         pg.draw.polygon(screen, color="white", points=self.triangle(), width=2)
+    
+    def rotate(self, dt):
+        self.rotation = c.PLAYER_TURN_SPEED * dt
+        # return self.rotation
+
+    def update(self, dt):
+        keys = pg.key.get_pressed()
+
+        if keys[pg.K_a]:
+            self.rotate(dt * -1)
+        if keys[pg.K_d]:
+            self.rotate(dt)
