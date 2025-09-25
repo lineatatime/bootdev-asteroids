@@ -7,6 +7,9 @@ def main():
     pg.init()
     screen = pg.display.set_mode((c.SCREEN_WIDTH, c.SCREEN_HEIGHT))
     clock = pg.time.Clock()
+    updatable = pg.sprite.Group()
+    drawable = pg.sprite.Group()
+    Player.containers = (updatable, drawable)
     player = Player(c.SCREEN_WIDTH/2, c.SCREEN_HEIGHT/2)
     dt = 0
 
@@ -15,10 +18,11 @@ def main():
             if event.type == pg.QUIT:
                 return
     
-        player.update(dt)
+        updatable.update(dt)
 
         screen.fill("black")
-        player.draw(screen)
+        for d in drawable:
+            d.draw(screen)
         pg.display.flip()
 
         dt = clock.tick(60)/1000
