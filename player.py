@@ -7,6 +7,7 @@ class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, c.PLAYER_RADIUS)
         self.rotation = 0
+        self.cooldown = 0
     
     # in the player class
     def triangle(self):
@@ -25,14 +26,17 @@ class Player(CircleShape):
         # return self.rotation
 
     def shoot(self):
-        shot = Shot(self.position.x, self.position.y)
-        shot.velocity = pg.Vector2(0,1).rotate(self.rotation) * c.PLAYER_SHOOT_SPEED
+        if self.cooldown <= 0:
+            shot = Shot(self.position.x, self.position.y)
+            shot.velocity = pg.Vector2(0,1).rotate(self.rotation) * c.PLAYER_SHOOT_SPEED
+            self.cooldown += c.PLAYER_SHOOT_COOLDOWN
     
     def move(self, dt):
         forward = pg.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * c.PLAYER_SPEED * dt
 
     def update(self, dt):
+        self.cooldown -= dt
         keys = pg.key.get_pressed()
 
         if keys[pg.K_a]:
