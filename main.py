@@ -4,6 +4,7 @@ import constants as c
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shoot import Shot
 
 
 def main():
@@ -11,9 +12,11 @@ def main():
     screen = pg.display.set_mode((c.SCREEN_WIDTH, c.SCREEN_HEIGHT))
     clock = pg.time.Clock()
     asteroids = pg.sprite.Group()
+    shots = pg.sprite.Group()
     updatable = pg.sprite.Group()
     drawable = pg.sprite.Group()
     Player.containers = (updatable, drawable)
+    Shot.containers = (shots, updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
     player = Player(c.SCREEN_WIDTH/2, c.SCREEN_HEIGHT/2)
