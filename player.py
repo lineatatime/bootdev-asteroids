@@ -20,7 +20,7 @@ class Player(CircleShape):
         pg.draw.polygon(screen, color="white", points=self.triangle(), width=2)
     
     def rotate(self, dt):
-        self.rotation = c.PLAYER_TURN_SPEED * dt
+        self.rotation += c.PLAYER_TURN_SPEED * dt
         # return self.rotation
     
     def move(self, dt):
@@ -31,10 +31,10 @@ class Player(CircleShape):
         keys = pg.key.get_pressed()
 
         if keys[pg.K_a]:
-            self.rotate(dt * -1)
+            self.rotate(-dt)
         if keys[pg.K_d]:
             self.rotate(dt)
         if keys[pg.K_s]:
-            self.move(dt * -1)
+            self.move(-dt)
         if keys[pg.K_w]:
             self.move(dt)
