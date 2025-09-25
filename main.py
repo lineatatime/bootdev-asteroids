@@ -31,14 +31,15 @@ def main():
         updatable.update(dt)
 
         for a in asteroids:
-            for b in shots:
-                if b.collision(a):
-                    a.split()
-                    b.kill()
             if a.collision(player):
                 print("Game over!")
                 # pg.quit()
                 sys.exit()
+
+            for b in shots:
+                if a.collision(b):
+                    b.kill()
+                    a.split()
 
         screen.fill("black")
         for d in drawable:

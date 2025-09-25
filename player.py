@@ -26,10 +26,11 @@ class Player(CircleShape):
         # return self.rotation
 
     def shoot(self):
-        if self.cooldown <= 0:
-            shot = Shot(self.position.x, self.position.y)
-            shot.velocity = pg.Vector2(0,1).rotate(self.rotation) * c.PLAYER_SHOOT_SPEED
-            self.cooldown += c.PLAYER_SHOOT_COOLDOWN
+        if self.cooldown > 0:
+            return
+        self.cooldown = c.PLAYER_SHOOT_COOLDOWN
+        shot = Shot(self.position.x, self.position.y)
+        shot.velocity = pg.Vector2(0,1).rotate(self.rotation) * c.PLAYER_SHOOT_SPEED
     
     def move(self, dt):
         forward = pg.Vector2(0, 1).rotate(self.rotation)

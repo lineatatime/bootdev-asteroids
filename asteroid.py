@@ -17,9 +17,9 @@ class Asteroid(CircleShape):
             new_vector2 = self.velocity.rotate(-random_angle)
             new_radius = self.radius - c.ASTEROID_MIN_RADIUS
             split1 = Asteroid(self.position.x, self.position.y, new_radius)
-            split1.velocity = new_vector1
+            split1.velocity = new_vector1 * 1.2
             split2 = Asteroid(self.position.x, self.position.y, new_radius)
-            split2.velocity = new_vector2
+            split2.velocity = new_vector2 * 1.2
             return split1, split2
     
     def draw(self, screen):
